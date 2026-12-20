@@ -27,12 +27,8 @@ class ProductListView(ListView):
         if tags:
             products = products.filter_by_tags(tags)
 
-        return (
-            products
-            .select_related("category")
-            .prefetch_related(
-                Prefetch("tags", queryset=Tag.objects.active(), to_attr="active_tags")
-            )
+        return products.select_related("category").prefetch_related(
+            Prefetch("tags", queryset=Tag.objects.active(), to_attr="active_tags")
         )
 
     def get_context_data(self, **kwargs):

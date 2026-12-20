@@ -9,21 +9,32 @@ class ProductListTests(TestCase):
     def setUpTestData(cls):
         cls.url = reverse("catalog:product_list")
         cls.food = Category.objects.create(name="Food")
-        cls.kibble = cls.food.products.create(name="Kibble", description="Chicken recipe")
+        cls.kibble = cls.food.products.create(
+            name="Kibble", description="Chicken recipe"
+        )
         cls.kibble.tags.add(Tag.objects.create(name="Dog"))
 
     def test_public_landing_page(self):
         self.assertEqual(self.url, "/")
         response = self.client.get(self.url)
         self.assertTemplateUsed(response, "catalog/product_list.html")
-        for text in ("Buddy's Pantry", "1 product", "Food", "Kibble", "Chicken recipe", "Dog"):
+        for text in (
+            "Buddy's Pantry",
+            "1 product",
+            "Food",
+            "Kibble",
+            "Chicken recipe",
+            "Dog",
+        ):
             self.assertContains(response, text)
 
     def test_untagged_products_and_duplicate_names_have_stable_order(self):
         first = self.food.products.create(name="Biscuits", description="Oat")
         second = self.food.products.create(name="Biscuits", description="Beef")
         response = self.client.get(self.url)
-        self.assertQuerySetEqual(response.context["products"], [first, second, self.kibble])
+        self.assertQuerySetEqual(
+            response.context["products"], [first, second, self.kibble]
+        )
         self.assertContains(response, "Biscuits", count=2)
         self.assertContains(response, "3 products")
 
@@ -63,7 +74,9 @@ class ProductListTests(TestCase):
         with self.assertNumQueries(4):
             self.client.get(self.url)
         other = Category.objects.create(name="Toys")
-        other.products.create(name="Ball", description="Rubber").tags.add(Tag.objects.get())
+        other.products.create(name="Ball", description="Rubber").tags.add(
+            Tag.objects.get()
+        )
         with self.assertNumQueries(4):
             self.client.get(self.url)
 
@@ -73,7 +86,9 @@ class DescriptionSearchTests(TestCase):
     def setUpTestData(cls):
         cls.url = reverse("catalog:product_list")
         cls.food = Category.objects.create(name="Food")
-        cls.kibble = cls.food.products.create(name="Kibble", description="Chicken dog food")
+        cls.kibble = cls.food.products.create(
+            name="Kibble", description="Chicken dog food"
+        )
         cls.food.products.create(name="Chicken bites", description="Turkey dog food")
 
     def test_partial_match_ignores_case_and_trims_spaces(self):
@@ -137,15 +152,21 @@ class ProductFilterTests(TestCase):
 
     def test_category_alone(self):
         response = self.client.get(self.url, {"category": self.food.pk})
-        self.assertQuerySetEqual(response.context["products"], [self.kibble, self.meal, self.pate])
+        self.assertQuerySetEqual(
+            response.context["products"], [self.kibble, self.meal, self.pate]
+        )
 
     def test_single_tag(self):
         response = self.client.get(self.url, {"tags": self.puppy.pk})
-        self.assertQuerySetEqual(response.context["products"], [self.meal, self.pate, self.snack])
+        self.assertQuerySetEqual(
+            response.context["products"], [self.meal, self.pate, self.snack]
+        )
 
     def test_all_tags_required_and_repeated_ids_count_once(self):
         response = self.client.get(self.url, {"tags": self.tags + [self.dog.pk]})
-        self.assertQuerySetEqual(response.context["products"], [self.meal, self.pate, self.snack])
+        self.assertQuerySetEqual(
+            response.context["products"], [self.meal, self.pate, self.snack]
+        )
         self.assertContains(response, "<li>Organic</li>")
 
     def test_combined_filters_and_selected_values(self):
@@ -153,7 +174,9 @@ class ProductFilterTests(TestCase):
         with self.assertNumQueries(6):
             response = self.client.get(self.url, params)
         self.assertQuerySetEqual(response.context["products"], [self.meal])
-        self.assertContains(response, f'<option value="{self.food.pk}" selected>Food</option>')
+        self.assertContains(
+            response, f'<option value="{self.food.pk}" selected>Food</option>'
+        )
         self.assertContains(response, " checked", count=2)
         self.assertContains(response, 'value="chick"')
         other = self.food.products.create(name="Mix", description="Chicken")
@@ -167,7 +190,9 @@ class ProductFilterTests(TestCase):
         Tag.objects.create(name="Outdoor")
         Category.objects.create(name="Old category").delete()
         Tag.objects.create(name="Old tag").delete()
-        response = self.client.get(self.url, {"category": self.food.pk, "tags": self.tags})
+        response = self.client.get(
+            self.url, {"category": self.food.pk, "tags": self.tags}
+        )
         self.assertContains(response, "Accessories")
         self.assertContains(response, "Outdoor")
         self.assertNotContains(response, "Old category")
@@ -184,8 +209,12 @@ class ProductFilterTests(TestCase):
         category.delete()
         self.puppy.delete()
         for field, value in (
-            ("category", "abc"), ("category", category.pk), ("category", 99999),
-            ("tags", [self.dog.pk, "invalid"]), ("tags", self.tags), ("tags", [99999]),
+            ("category", "abc"),
+            ("category", category.pk),
+            ("category", 99999),
+            ("tags", [self.dog.pk, "invalid"]),
+            ("tags", self.tags),
+            ("tags", [99999]),
         ):
             with self.subTest(field=field, value=value):
                 response = self.client.get(self.url, {field: value})

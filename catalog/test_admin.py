@@ -5,6 +5,14 @@ from django.urls import reverse
 from .models import Category, Product, Tag
 
 
+class AdminSmokeTests(TestCase):
+    def test_admin_login_page_loads(self):
+        response = self.client.get(reverse("admin:login"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "admin/login.html")
+
+
 class CatalogAdminTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -18,6 +26,18 @@ class CatalogAdminTests(TestCase):
 
     def setUp(self):
         self.client.force_login(self.editor)
+
+    def test_submitting_an_open_form_after_deletion_does_not_restore_record(self):
+        url = reverse("admin:catalog_tag_change", args=[self.dog.pk])
+        self.assertEqual(self.client.get(url).status_code, 200)
+        self.dog.delete(user=self.editor)
+
+        response = self.client.post(url, {"name": "Outdated edit"}, follow=True)
+
+        self.assertContains(response, "doesn’t exist")
+        self.dog.refresh_from_db()
+        self.assertFalse(self.dog.is_active)
+        self.assertEqual(self.dog.name, "Dog")
 
     def test_create_and_edit_record_different_users(self):
         response = self.client.post(reverse("admin:catalog_tag_add"), {"name": "Cat"})
@@ -71,8 +91,11 @@ class CatalogAdminTests(TestCase):
 
     def test_mixed_category_selection_is_protected(self):
         toys = Category.objects.create(name="Toys")
-        data = {"action": "delete_selected", "_selected_action": [self.food.pk, toys.pk],
-                "post": "yes"}
+        data = {
+            "action": "delete_selected",
+            "_selected_action": [self.food.pk, toys.pk],
+            "post": "yes",
+        }
         response = self.client.post(reverse("admin:catalog_category_changelist"), data)
         self.assertContains(response, "Kibble")
         self.assertEqual(Category.objects.active().count(), 2)
@@ -80,12 +103,17 @@ class CatalogAdminTests(TestCase):
     def test_bulk_delete_preserves_tags_and_attributes_deletion(self):
         second = Tag.objects.create(name="Adult")
         url = reverse("admin:catalog_tag_changelist")
-        data = {"action": "delete_selected", "_selected_action": [self.dog.pk, second.pk]}
+        data = {
+            "action": "delete_selected",
+            "_selected_action": [self.dog.pk, second.pk],
+        }
         self.assertContains(self.client.post(url, data), "Adult")
         self.assertEqual(Tag.objects.active().count(), 2)
         response = self.client.post(url, {**data, "post": "yes"})
         self.assertEqual(response.status_code, 302)
-        self.assertEqual(Tag.objects.filter(is_active=False, updated_by=self.editor).count(), 2)
+        self.assertEqual(
+            Tag.objects.filter(is_active=False, updated_by=self.editor).count(), 2
+        )
         self.assertFalse(self.product.tags.exists())
 
     def test_product_form_excludes_deleted_choices_and_rejects_invalid_ids(self):
@@ -96,10 +124,18 @@ class CatalogAdminTests(TestCase):
         page = self.client.get(url)
         self.assertNotContains(page, "Retired category")
         self.assertNotContains(page, ">Dog<")
-        response = self.client.post(url, {
-            "name": "Treats", "description": "Beef", "category": old.pk, "tags": [self.dog.pk],
-        })
-        self.assertEqual(set(response.context["adminform"].form.errors), {"category", "tags"})
+        response = self.client.post(
+            url,
+            {
+                "name": "Treats",
+                "description": "Beef",
+                "category": old.pk,
+                "tags": [self.dog.pk],
+            },
+        )
+        self.assertEqual(
+            set(response.context["adminform"].form.errors), {"category", "tags"}
+        )
 
 
 class SampleCatalogTests(TestCase):
@@ -111,6 +147,8 @@ class SampleCatalogTests(TestCase):
         self.assertGreaterEqual(Tag.objects.active().count(), 10)
         products = Product.objects.active().filter(category__is_active=True)
         self.assertGreaterEqual(products.count(), 20)
-        self.assertTrue(products.filter(
-            category__name="Food", tags__name="Dog", description__icontains="chick"
-        ).exists())
+        self.assertTrue(
+            products.filter(
+                category__name="Food", tags__name="Dog", description__icontains="chick"
+            ).exists()
+        )

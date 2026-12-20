@@ -39,8 +39,14 @@ class UniqueNameForm(forms.ModelForm):
         name = self.cleaned_data["name"]
         model = type(self.instance)
         others = model.objects.active().exclude(pk=self.instance.pk)
-        if others.alias(lower_name=Lower("name")).filter(lower_name=Lower(Value(name))).exists():
-            raise forms.ValidationError(f"A {model._meta.verbose_name} with this name already exists.")
+        if (
+            others.alias(lower_name=Lower("name"))
+            .filter(lower_name=Lower(Value(name)))
+            .exists()
+        ):
+            raise forms.ValidationError(
+                f"A {model._meta.verbose_name} with this name already exists."
+            )
         return name
 
 

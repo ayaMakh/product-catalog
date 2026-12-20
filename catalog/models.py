@@ -20,8 +20,10 @@ class CatalogQuerySet(models.QuerySet):
             if not ids:
                 return 0, {}
             self.model.prepare_deletion(ids, using=self.db)
-            count = self.model.objects.using(self.db).filter(pk__in=ids).update(
-                is_active=False, updated_at=timezone.now(), updated_by=user
+            count = (
+                self.model.objects.using(self.db)
+                .filter(pk__in=ids)
+                .update(is_active=False, updated_at=timezone.now(), updated_by=user)
             )
         self._result_cache = None
         return count, {self.model._meta.label: count}
@@ -35,12 +37,18 @@ class BaseModel(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     created_by = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL,
-        null=True, editable=False, related_name="+",
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        editable=False,
+        related_name="+",
     )
     updated_by = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL,
-        null=True, editable=False, related_name="+",
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        editable=False,
+        related_name="+",
     )
 
     objects = CatalogQuerySet.as_manager()
@@ -51,6 +59,20 @@ class BaseModel(models.Model):
 
     def __str__(self):
         return self.name
+
+    def save(self, *args, **kwargs):
+        if self.pk is None or not self.is_active:
+            return super().save(*args, **kwargs)
+
+        using = kwargs.get("using") or self._state.db or "default"
+        with transaction.atomic(using=using):
+            # A copy loaded before deletion still carries is_active=True.
+            records = type(self).objects.using(using)
+            if records.filter(pk=self.pk, is_active=False).exists():
+                raise ValidationError(
+                    "This record has been deleted and cannot be updated."
+                )
+            super().save(*args, **kwargs)
 
     @staticmethod
     def prepare_deletion(ids, *, using):
@@ -75,7 +97,8 @@ class Category(BaseModel):
         verbose_name_plural = "categories"
         constraints = [
             models.UniqueConstraint(
-                Lower("name"), condition=models.Q(is_active=True),
+                Lower("name"),
+                condition=models.Q(is_active=True),
                 name="unique_active_category_name_ci",
             )
         ]
@@ -93,7 +116,8 @@ class Tag(BaseModel):
     class Meta(BaseModel.Meta):
         constraints = [
             models.UniqueConstraint(
-                Lower("name"), condition=models.Q(is_active=True),
+                Lower("name"),
+                condition=models.Q(is_active=True),
                 name="unique_active_tag_name_ci",
             )
         ]
@@ -129,19 +153,28 @@ class Product(BaseModel):
     name = models.CharField(max_length=200)
     description = models.TextField()
     category = models.ForeignKey(
-        Category, on_delete=models.PROTECT, related_name="products",
+        Category,
+        on_delete=models.PROTECT,
+        related_name="products",
         limit_choices_to={"is_active": True},
     )
     tags = models.ManyToManyField(
-        Tag, related_name="products", blank=True, limit_choices_to={"is_active": True},
+        Tag,
+        related_name="products",
+        blank=True,
+        limit_choices_to={"is_active": True},
     )
 
     def save(self, *args, **kwargs):
         using = kwargs.get("using") or self._state.db or "default"
         with transaction.atomic(using=using):
-            if self.is_active and not Category.objects.using(using).active().filter(
-                pk=self.category_id
-            ).exists():
+            if (
+                self.is_active
+                and not Category.objects.using(using)
+                .active()
+                .filter(pk=self.category_id)
+                .exists()
+            ):
                 raise ValidationError({"category": "Select an active category."})
             super().save(*args, **kwargs)
 

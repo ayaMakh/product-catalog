@@ -29,8 +29,6 @@ header {
     font: bold 1.5rem Georgia, serif;
 }
 
-.brand svg { color: #ffc18f; }
-
 .heading {
     justify-content: space-between;
     flex-wrap: wrap;

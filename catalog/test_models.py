@@ -3,17 +3,8 @@ from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
 from django.db.models import ProtectedError
 from django.test import TestCase
-from django.urls import reverse
 
 from .models import Category, Product, Tag
-
-
-class AdminSmokeTests(TestCase):
-    def test_admin_login_page_loads(self):
-        response = self.client.get(reverse("admin:login"))
-
-        self.assertEqual(response.status_code, 200)
-        self.assertTemplateUsed(response, "admin/login.html")
 
 
 class CatalogTests(TestCase):
@@ -24,6 +15,24 @@ class CatalogTests(TestCase):
         cls.product = Product.objects.create(
             name="Kibble", description="Chicken recipe", category=cls.food
         )
+
+    def test_stale_save_cannot_restore_deleted_records_or_overwrite_audit_data(self):
+        editor = get_user_model().objects.create_user(username="editor")
+        empty_category = Category.objects.create(name="Toys")
+        for record in (self.product, self.dog, empty_category):
+            with self.subTest(model=type(record).__name__):
+                stale = type(record).objects.get(pk=record.pk)
+                record.delete(user=editor)
+                stale.name = "Outdated edit"
+
+                with self.assertRaisesMessage(ValidationError, "has been deleted"):
+                    stale.save()
+
+                stale.refresh_from_db()
+                self.assertFalse(stale.is_active)
+                self.assertEqual(stale.name, record.name)
+                self.assertEqual(stale.updated_by, editor)
+                self.assertEqual(stale.updated_at, record.updated_at)
 
     def test_product_can_have_no_tags(self):
         self.product.full_clean()
@@ -41,7 +50,9 @@ class CatalogTests(TestCase):
     def test_required_fields(self):
         with self.assertRaises(ValidationError) as error:
             Product().full_clean()
-        self.assertEqual(set(error.exception.message_dict), {"name", "description", "category"})
+        self.assertEqual(
+            set(error.exception.message_dict), {"name", "description", "category"}
+        )
 
     def test_only_active_category_and_tag_names_must_be_unique(self):
         for model in (Category, Tag):
