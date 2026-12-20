@@ -107,6 +107,21 @@ class ProductQuerySet(CatalogQuerySet):
     def search(self, term):
         return self.filter(description__icontains=term)
 
+    def filter_by_category(self, category):
+        return self.filter(category=category)
+
+    def filter_by_tags(self, tags):
+        tag_ids = {tag.pk for tag in tags}
+        if not tag_ids:
+            return self
+        # Count only selected tags so additional tags never disqualify a product.
+        return (
+            self.filter(tags__in=tag_ids)
+            .alias(matched_tags=models.Count("tags", distinct=True))
+            .filter(matched_tags=len(tag_ids))
+            .order_by(*self.model._meta.ordering)  # Grouping drops default ordering.
+        )
+
 
 class Product(BaseModel):
     objects = ProductQuerySet.as_manager()

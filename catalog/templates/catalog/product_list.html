@@ -8,13 +8,27 @@
         <span>{{ products|length }} product{{ products|length|pluralize }}</span>
     </div>
     <form method="get" action="{% url 'catalog:product_list' %}" role="search">
-        {{ form.description.label_tag }}
         <div class="search-controls">
-            {{ form.description }}
+            <div>
+                {{ form.description.label_tag }}
+                {{ form.description }}
+                {{ form.description.errors }}
+            </div>
+            <div>
+                {{ form.category.label_tag }}
+                {{ form.category }}
+                {{ form.category.errors }}
+            </div>
+        </div>
+        <fieldset>
+            <legend>Tags <span>(All selected tags must match)</span></legend>
+            {{ form.tags.errors }}
+            {{ form.tags }}
+        </fieldset>
+        <div class="search-actions">
             <button type="submit">Search</button>
             <a href="{% url 'catalog:product_list' %}">Clear</a>
         </div>
-        {{ form.description.errors }}
     </form>
     <div class="grid">
         {% for product in products %}
@@ -33,8 +47,8 @@
         {% empty %}
             {% if form.errors %}
                 <p>Check your search and try again.</p>
-            {% elif form.cleaned_data.description %}
-                <p>No matching products. Try a different description or clear the search.</p>
+            {% elif form.cleaned_data.description or form.cleaned_data.category or form.cleaned_data.tags %}
+                <p>No matching products. Change your filters or clear the search.</p>
             {% else %}
                 <p>No products are available right now.</p>
             {% endif %}

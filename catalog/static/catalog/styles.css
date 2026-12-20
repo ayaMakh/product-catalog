@@ -91,33 +91,50 @@ form[role="search"] {
     font-weight: 600;
 }
 
-.search-controls {
+.search-controls, .search-actions, fieldset > div {
     display: flex;
-    align-items: center;
     flex-wrap: wrap;
-    gap: .75rem;
-    margin-top: .4rem;
+    align-items: center;
+    gap: .75rem 1.25rem;
 }
 
-.search-controls input, .search-controls button {
+.search-controls { align-items: start; }
+.search-controls > div { flex: 1 1 14rem; min-width: 0; }
+.search-controls > div:first-child { flex-grow: 3; }
+
+.search-controls input, .search-controls select, .search-actions button {
     padding: .65rem 1rem;
     border: 1px solid #879b90;
     border-radius: .5rem;
     font: inherit;
 }
 
-.search-controls input {
-    flex: 1 1 16rem;
-    min-width: 0;
+.search-controls input, .search-controls select {
+    width: 100%;
+    margin-top: .4rem;
+    background: white;
+    color: inherit;
     font-weight: 400;
 }
 
-.search-controls button {
+fieldset {
+    border: 0;
+    margin: 1.25rem 0;
+    padding: 0;
+    min-width: 0;
+}
+
+legend { padding: 0 0 .5rem; }
+legend span, fieldset label { font-weight: 400; }
+fieldset label { cursor: pointer; }
+fieldset input { margin: 0 .25rem 0 0; accent-color: #20493e; }
+
+.search-actions button {
     background: #20493e;
     color: white;
     border-color: #20493e;
     cursor: pointer;
 }
 
-.search-controls a { color: #20493e; }
+.search-actions a { color: #20493e; }
 .errorlist { color: #922d14; }

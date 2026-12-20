@@ -19,6 +19,14 @@ class ProductListView(ListView):
         if description:
             products = products.search(description)
 
+        category = self.form.cleaned_data["category"]
+        if category:
+            products = products.filter_by_category(category)
+
+        tags = self.form.cleaned_data["tags"]
+        if tags:
+            products = products.filter_by_tags(tags)
+
         return (
             products
             .select_related("category")
