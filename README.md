@@ -20,10 +20,19 @@ Python's SQLite support is sufficient. The migrations create a local `db.sqlite3
 ```sh
 python -m pip install -r requirements.txt
 python manage.py migrate
+python manage.py loaddata pet_store
 python manage.py runserver
 ```
 
 Visit [Django Admin](http://127.0.0.1:8000/admin/). To create a local admin account, run `python manage.py createsuperuser` in an activated terminal. The debug settings and placeholder secret key are for local development only.
+
+## Sample catalog and Admin
+
+Run `loaddata pet_store` once on an empty catalog. The fixture uses fixed primary keys, so loading it again can overwrite edits. It includes 5 categories, 10 tags, 20 products and 55 product–tag links. No accounts or credentials are included. The sample records have empty creator and editor fields so they can load before any accounts exist.
+
+In Admin, open **Products**, search for `chick` and select **Food** and **Dog** in the filters. The sample results are **Chicken & Oat Kibble** and **Puppy Chicken Pâté**. Admin searches names and descriptions.
+
+Create a record to see your account in both audit fields. Editing it changes the last editor. Individual and bulk deletions hide records and remove product–tag links. Reassign or delete a category's active products before deleting the category. Admin offers no restore action.
 
 ## Verify the setup
 
@@ -51,3 +60,5 @@ curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8000/admin/login/
 OpenAI Codex assisted with planning and local environment setup. It ran Django's scaffolding commands for `config` and `catalog`, registered the app and set a development key in `config/settings.py`, wrote the admin smoke test in `catalog/tests.py`, and prepared `.gitignore`, `requirements.txt`, and this README.
 
 Following the developer's design decisions, Codex implemented the catalog models, querysets, and deletion rules in `catalog/models.py`, wrote the model tests in `catalog/tests.py`, and used Django to generate `catalog/migrations/0001_initial.py`.
+
+Codex wrote the Admin configuration in `catalog/admin.py` and the Admin and fixture tests in `catalog/test_admin.py`. It generated the pet supply examples and used Django's authenticated test client to submit them through the Django Admin add forms in an isolated database. It exported the records to `catalog/fixtures/pet_store.json` with the temporary user's references cleared.

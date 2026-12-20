@@ -1,0 +1,557 @@
+[
+  {
+    "model": "catalog.category",
+    "pk": 1,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:53.237Z",
+      "updated_at": "2026-12-19T23:33:53.237Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Food"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 2,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:53.284Z",
+      "updated_at": "2026-12-19T23:33:53.284Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Treats"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 3,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:53.319Z",
+      "updated_at": "2026-12-19T23:33:53.319Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Toys"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 4,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:53.346Z",
+      "updated_at": "2026-12-19T23:33:53.346Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Grooming"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 5,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:53.371Z",
+      "updated_at": "2026-12-19T23:33:53.371Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Accessories"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 1,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:53.397Z",
+      "updated_at": "2026-12-19T23:33:53.397Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Dog"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 2,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:53.423Z",
+      "updated_at": "2026-12-19T23:33:53.423Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Cat"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 3,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:53.446Z",
+      "updated_at": "2026-12-19T23:33:53.446Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Puppy"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 4,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:53.470Z",
+      "updated_at": "2026-12-19T23:33:53.470Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Kitten"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 5,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:53.508Z",
+      "updated_at": "2026-12-19T23:33:53.508Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Adult"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 6,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:53.567Z",
+      "updated_at": "2026-12-19T23:33:53.567Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Grain-Free"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 7,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:53.634Z",
+      "updated_at": "2026-12-19T23:33:53.634Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Interactive"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 8,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:53.703Z",
+      "updated_at": "2026-12-19T23:33:53.703Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Durable"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 9,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:53.766Z",
+      "updated_at": "2026-12-19T23:33:53.766Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Outdoor"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 10,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:53.842Z",
+      "updated_at": "2026-12-19T23:33:53.842Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Sensitive Skin"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 1,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:53.984Z",
+      "updated_at": "2026-12-19T23:33:53.984Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Chicken & Oat Kibble",
+      "description": "Dry chicken and oat recipe for adult dogs.",
+      "category": 1,
+      "tags": [
+        5,
+        1
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 2,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:54.116Z",
+      "updated_at": "2026-12-19T23:33:54.116Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Salmon Dinner",
+      "description": "Grain-free wet food with flaked salmon for adult cats.",
+      "category": 1,
+      "tags": [
+        5,
+        2,
+        6
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 3,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:54.241Z",
+      "updated_at": "2026-12-19T23:33:54.241Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Puppy Chicken Pâté",
+      "description": "Soft grain-free chicken pâté for puppies.",
+      "category": 1,
+      "tags": [
+        1,
+        6,
+        3
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 4,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:54.422Z",
+      "updated_at": "2026-12-19T23:33:54.422Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Kitten Starter Mousse",
+      "description": "Smooth chicken mousse in small portions for kittens.",
+      "category": 1,
+      "tags": [
+        2,
+        4
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 5,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:54.590Z",
+      "updated_at": "2026-12-19T23:33:54.590Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Chicken Training Bites",
+      "description": "Tiny grain-free chicken bites for puppy training sessions.",
+      "category": 2,
+      "tags": [
+        1,
+        6,
+        3
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 6,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:54.741Z",
+      "updated_at": "2026-12-19T23:33:54.741Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Salmon Flakes",
+      "description": "Freeze-dried salmon pieces for dogs and cats.",
+      "category": 2,
+      "tags": [
+        2,
+        1,
+        6
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 7,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:54.907Z",
+      "updated_at": "2026-12-19T23:33:54.907Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Tuna Crunch",
+      "description": "Crunchy tuna treats with a soft centre for adult cats.",
+      "category": 2,
+      "tags": [
+        5,
+        2
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 8,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:55.041Z",
+      "updated_at": "2026-12-19T23:33:55.041Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Peanut Butter Biscuits",
+      "description": "Oven-baked peanut butter and oat biscuits for adult dogs.",
+      "category": 2,
+      "tags": [
+        5,
+        1
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 9,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:55.189Z",
+      "updated_at": "2026-12-19T23:33:55.189Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Rope Tug",
+      "description": "Braided cotton rope with knotted ends for outdoor tug games.",
+      "category": 3,
+      "tags": [
+        1,
+        8,
+        7,
+        9
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 10,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:55.337Z",
+      "updated_at": "2026-12-19T23:33:55.337Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Feather Wand",
+      "description": "A flexible wand with a feather lure for supervised play.",
+      "category": 3,
+      "tags": [
+        2,
+        7,
+        4
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 11,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:55.474Z",
+      "updated_at": "2026-12-19T23:33:55.474Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Treat Puzzle",
+      "description": "Sliding compartments hide small treats for curious pets.",
+      "category": 3,
+      "tags": [
+        2,
+        1,
+        7
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 12,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:55.611Z",
+      "updated_at": "2026-12-19T23:33:55.611Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Fetch Ring",
+      "description": "A bright rubber ring for outdoor fetch sessions.",
+      "category": 3,
+      "tags": [
+        1,
+        8,
+        9
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 13,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:55.734Z",
+      "updated_at": "2026-12-19T23:33:55.734Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Oatmeal Shampoo",
+      "description": "Fragrance-free oatmeal wash for dogs with sensitive skin.",
+      "category": 4,
+      "tags": [
+        1,
+        10
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 14,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:55.856Z",
+      "updated_at": "2026-12-19T23:33:55.856Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Soft Slicker Brush",
+      "description": "Rounded pins help lift loose hair from a cat’s coat.",
+      "category": 4,
+      "tags": [
+        2,
+        10
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 15,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:55.983Z",
+      "updated_at": "2026-12-19T23:33:55.983Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Paw Wipes",
+      "description": "Unscented wipes for muddy paws after outdoor walks.",
+      "category": 4,
+      "tags": [
+        1,
+        9,
+        10
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 16,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:56.068Z",
+      "updated_at": "2026-12-19T23:33:56.068Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Steel Comb",
+      "description": "Stainless steel teeth in two widths for long coats.",
+      "category": 4,
+      "tags": [
+        2,
+        1,
+        8
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 17,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:56.125Z",
+      "updated_at": "2026-12-19T23:33:56.125Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Trail Harness",
+      "description": "Adjustable padded harness with a reflective chest strap.",
+      "category": 5,
+      "tags": [
+        1,
+        8,
+        9
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 18,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:56.172Z",
+      "updated_at": "2026-12-19T23:33:56.172Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Breakaway Collar",
+      "description": "Lightweight adjustable collar with a quick-release buckle.",
+      "category": 5,
+      "tags": [
+        2,
+        4
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 19,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:56.218Z",
+      "updated_at": "2026-12-19T23:33:56.218Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Travel Bowl",
+      "description": "Collapsible water bowl with a clip for hiking trips.",
+      "category": 5,
+      "tags": [
+        2,
+        1,
+        9
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 20,
+    "fields": {
+      "is_active": true,
+      "created_at": "2026-12-19T23:33:56.263Z",
+      "updated_at": "2026-12-19T23:33:56.263Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Fleece Blanket",
+      "description": "Machine-washable fleece blanket for a crate or carrier.",
+      "category": 5,
+      "tags": [
+        2,
+        1,
+        4,
+        3
+      ]
+    }
+  }
+]
