@@ -50,6 +50,7 @@ curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8000/
 ## Solution details and decisions
 
 - **Django templates and `ListView`** — A single catalog page fits Django’s built-in list view. It handles rendering and supports pagination, so a custom view and a separate frontend build would add little here.
+- **Description search** — A GET form keeps searches shareable, for example [chicken](http://127.0.0.1:8000/?description=chicken). Django strips surrounding whitespace and `ProductQuerySet.search()` matches the remaining phrase anywhere in the description using `icontains`. SQLite’s default case-insensitive matching is limited to ASCII. Blank searches show the full catalog.
 - **Public listing** — `ProductListView.get_queryset()` explicitly selects active products in active categories and prefetches only active tags. Checking category status here keeps products hidden even if a bulk update bypasses model validation.
 - **Query performance** — Filtering on category status already joins the category table. `select_related("category")` uses that join to load category details for the template. Prefetching tags takes one more query, keeping a populated listing at two queries.
 - **Soft deletion** — Marking records inactive preserves the last editor and modification time for audits and leaves room for record recovery. Deleting a product or tag still removes its links, so previous tag assignments cannot be recovered from the catalog.
@@ -63,6 +64,6 @@ SQLite’s built-in `LOWER()` handles ASCII case only. Direct SQL and bulk updat
 
 I used OpenAI Codex as a development assistant throughout the assignment. I directed the work in small iterations, evaluated implementation options and made the final design decisions. Codex assisted with implementation, testing and documentation based on my direction. I reviewed the generated changes before committing them.
 
-Codex generated code for project setup (`config/`, dependencies and Git exclusions) and the catalog models, querysets, Admin, URL routing, views, templates, CSS and tests in `catalog/`. It also ran Django’s scaffolding and migration commands, ran checks and drafted documentation.
+Codex generated code for project setup (`config/`, dependencies and Git exclusions) and the catalog models, querysets, Admin, URL routing, views, search form, templates, CSS and tests in `catalog/`. It also ran Django’s scaffolding and migration commands, ran checks and drafted documentation.
 
 For the sample data, Codex generated the examples and submitted them through Django Admin forms using an authenticated Django test client in an isolated database. It exported `catalog/fixtures/pet_store.json` with the temporary user references cleared.

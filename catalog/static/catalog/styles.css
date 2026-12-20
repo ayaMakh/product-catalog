@@ -85,3 +85,39 @@ article li {
     padding: .2rem .65rem;
     border-radius: 1rem;
 }
+
+form[role="search"] {
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.search-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: .4rem;
+}
+
+.search-controls input, .search-controls button {
+    padding: .65rem 1rem;
+    border: 1px solid #879b90;
+    border-radius: .5rem;
+    font: inherit;
+}
+
+.search-controls input {
+    flex: 1 1 16rem;
+    min-width: 0;
+    font-weight: 400;
+}
+
+.search-controls button {
+    background: #20493e;
+    color: white;
+    border-color: #20493e;
+    cursor: pointer;
+}
+
+.search-controls a { color: #20493e; }
+.errorlist { color: #922d14; }

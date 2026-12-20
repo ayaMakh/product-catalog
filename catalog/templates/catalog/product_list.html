@@ -7,6 +7,15 @@
         <h1>Pet Supply Catalog</h1>
         <span>{{ products|length }} product{{ products|length|pluralize }}</span>
     </div>
+    <form method="get" action="{% url 'catalog:product_list' %}" role="search">
+        {{ form.description.label_tag }}
+        <div class="search-controls">
+            {{ form.description }}
+            <button type="submit">Search</button>
+            <a href="{% url 'catalog:product_list' %}">Clear</a>
+        </div>
+        {{ form.description.errors }}
+    </form>
     <div class="grid">
         {% for product in products %}
             <article>
@@ -22,7 +31,13 @@
                 {% endif %}
             </article>
         {% empty %}
-            <p>No products are available right now.</p>
+            {% if form.errors %}
+                <p>Check your search and try again.</p>
+            {% elif form.cleaned_data.description %}
+                <p>No matching products. Try a different description or clear the search.</p>
+            {% else %}
+                <p>No products are available right now.</p>
+            {% endif %}
         {% endfor %}
     </div>
 {% endblock %}

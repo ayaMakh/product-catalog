@@ -66,3 +66,51 @@ class ProductListTests(TestCase):
         other.products.create(name="Ball", description="Rubber").tags.add(Tag.objects.get())
         with self.assertNumQueries(2):
             self.client.get(self.url)
+
+
+class DescriptionSearchTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.url = reverse("catalog:product_list")
+        cls.food = Category.objects.create(name="Food")
+        cls.kibble = cls.food.products.create(name="Kibble", description="Chicken dog food")
+        cls.food.products.create(name="Chicken bites", description="Turkey dog food")
+
+    def test_partial_match_ignores_case_and_trims_spaces(self):
+        with self.assertNumQueries(2):
+            response = self.client.get(self.url, {"description": "  HIck  "})
+        self.assertQuerySetEqual(response.context["products"], [self.kibble])
+        self.assertContains(response, "1 product")
+        self.assertContains(response, 'value="  HIck  "')
+        self.assertContains(response, f'<a href="{self.url}">Clear</a>')
+
+    def test_multiple_words_must_match_as_one_phrase(self):
+        self.food.products.create(name="Mix", description="Chicken and dog biscuits")
+        response = self.client.get(self.url, {"description": "chicken dog"})
+        self.assertQuerySetEqual(response.context["products"], [self.kibble])
+
+    def test_blank_search_shows_all_products(self):
+        for term in ("", "   "):
+            with self.subTest(term=term):
+                response = self.client.get(self.url, {"description": term})
+                self.assertContains(response, "2 products")
+
+    def test_name_only_match_shows_search_empty_state(self):
+        response = self.client.get(self.url, {"description": "Kibble"})
+        self.assertContains(response, "No matching products")
+        self.assertContains(response, "0 products")
+
+    def test_sql_wildcards_are_literal(self):
+        special = self.food.products.create(name="Sample", description="100% code_A")
+        for term in ("%", "_"):
+            with self.subTest(term=term):
+                response = self.client.get(self.url, {"description": term})
+                self.assertQuerySetEqual(response.context["products"], [special])
+
+    def test_search_excludes_inactive_products_and_categories(self):
+        self.kibble.delete()
+        toys = Category.objects.create(name="Toys")
+        toys.products.create(name="Toy", description="Chicken squeaker")
+        Category.objects.filter(pk=toys.pk).update(is_active=False)
+        response = self.client.get(self.url, {"description": "chicken"})
+        self.assertQuerySetEqual(response.context["products"], [])

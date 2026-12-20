@@ -103,7 +103,14 @@ class Tag(BaseModel):
         Product.tags.through.objects.using(using).filter(tag_id__in=ids).delete()
 
 
+class ProductQuerySet(CatalogQuerySet):
+    def search(self, term):
+        return self.filter(description__icontains=term)
+
+
 class Product(BaseModel):
+    objects = ProductQuerySet.as_manager()
+
     name = models.CharField(max_length=200)
     description = models.TextField()
     category = models.ForeignKey(
