@@ -103,11 +103,6 @@ class Tag(BaseModel):
         Product.tags.through.objects.using(using).filter(tag_id__in=ids).delete()
 
 
-class ProductQuerySet(CatalogQuerySet):
-    def visible(self):
-        return self.active().filter(category__is_active=True)
-
-
 class Product(BaseModel):
     name = models.CharField(max_length=200)
     description = models.TextField()
@@ -118,8 +113,6 @@ class Product(BaseModel):
     tags = models.ManyToManyField(
         Tag, related_name="products", blank=True, limit_choices_to={"is_active": True},
     )
-
-    objects = ProductQuerySet.as_manager()
 
     def save(self, *args, **kwargs):
         using = kwargs.get("using") or self._state.db or "default"

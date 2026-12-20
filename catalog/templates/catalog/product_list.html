@@ -1,0 +1,28 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}Pet Supply Catalog | Buddy's Pantry{% endblock %}
+
+{% block content %}
+    <div class="heading">
+        <h1>Pet Supply Catalog</h1>
+        <span>{{ products|length }} product{{ products|length|pluralize }}</span>
+    </div>
+    <div class="grid">
+        {% for product in products %}
+            <article>
+                <span class="category">{{ product.category.name }}</span>
+                <h2>{{ product.name }}</h2>
+                <p>{{ product.description }}</p>
+                {% if product.active_tags %}
+                    <ul aria-label="Tags">
+                        {% for tag in product.active_tags %}
+                            <li>{{ tag.name }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </article>
+        {% empty %}
+            <p>No products are available right now.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

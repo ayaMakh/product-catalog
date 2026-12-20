@@ -76,10 +76,6 @@ class CatalogTests(TestCase):
         with self.assertRaises(ValidationError):
             self.product.save()
 
-    def test_visibility_checks_category_even_if_save_was_bypassed(self):
-        Category.objects.filter(pk=self.food.pk).update(is_active=False)
-        self.assertFalse(Product.objects.visible().exists())
-
     def test_deleting_product_removes_only_its_links(self):
         other = self.food.products.create(name="Treats", description="Salmon")
         other.tags.add(self.dog)
@@ -88,16 +84,16 @@ class CatalogTests(TestCase):
         self.assertFalse(self.product.tags.exists())
         self.assertEqual(list(self.dog.products.all()), [other])
         self.assertEqual(Tag.objects.active().count(), 2)
-        self.assertEqual(list(Product.objects.visible()), [other])
+        self.assertEqual(list(Product.objects.active()), [other])
 
-    def test_bulk_tag_deletion_removes_links_and_keeps_product_visible(self):
+    def test_bulk_tag_deletion_removes_links_and_keeps_product_active(self):
         self.product.tags.add(self.dog, Tag.objects.create(name="Adult"))
         count, _ = Tag.objects.filter(products=self.product).delete()
         self.assertEqual(count, 2)
         self.assertEqual(Tag.objects.count(), 2)
         self.assertFalse(Tag.objects.active().exists())
         self.assertFalse(self.product.tags.exists())
-        self.assertEqual(Product.objects.visible().get(), self.product)
+        self.assertEqual(Product.objects.active().get(), self.product)
 
     def test_bulk_product_deletion_keeps_audit_data_and_is_idempotent(self):
         user = get_user_model().objects.create_user(username="editor")

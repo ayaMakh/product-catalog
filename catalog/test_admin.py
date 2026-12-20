@@ -109,7 +109,8 @@ class SampleCatalogTests(TestCase):
         self.assertFalse(get_user_model().objects.exists())
         self.assertGreaterEqual(Category.objects.active().count(), 5)
         self.assertGreaterEqual(Tag.objects.active().count(), 10)
-        self.assertGreaterEqual(Product.objects.visible().count(), 20)
-        self.assertTrue(Product.objects.visible().filter(
+        products = Product.objects.active().filter(category__is_active=True)
+        self.assertGreaterEqual(products.count(), 20)
+        self.assertTrue(products.filter(
             category__name="Food", tags__name="Dog", description__icontains="chick"
         ).exists())
